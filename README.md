@@ -66,6 +66,13 @@ sha256sum -c SHA256SUMS --ignore-missing
 gh attestation verify mesh-example-<target>.tar.gz --repo <owner>/<repo>
 ```
 
+When installing via `mesh-llm`, build provenance is verified automatically when
+an attestation is present, or strictly enforced with:
+
+```sh
+MESH_LLM_REQUIRE_ATTESTATION=required mesh-llm plugins install Mesh-LLM/example-plugin
+```
+
 Use the `.zip` archive name on Windows targets. `sha256sum` is GNU coreutils
 (Linux, Git for Windows); on macOS use `shasum -a 256 -c SHA256SUMS` with all
 archives present, and on Windows without it compare
